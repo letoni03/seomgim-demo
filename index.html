@@ -154,7 +154,7 @@ function rep(r){return '<p><b>'+kdate(r.date)+'</b> · '+CON[r.contact]+' · '+H
 function vCard(){
  var d=D(),n=S.reports.length;
  var h='<p class="hello">'+ME+' 권사님, 안녕하세요</p>'+cardHtml()
- +(S.edit?'<p class="already" id="form" data-testid="editing">보내신 소식을 고치고 있어요.</p>'+btn('고치지 않을래요','data-act="noedit" data-testid="no-edit"','txt'):n?'<p class="already" id="form" data-testid="already-sent">소식을 보내셨어요. 아래에서 더 보내실 수 있어요.</p>':'')
+ +(S.edit?'<p class="already" id="form" data-testid="editing">보내신 소식을 고치고 있어요.</p>'+btn('고치지 않을래요','data-act="noedit" data-testid="no-edit"','txt'):n?'<p class="already" id="form" data-testid="already-sent">'+(S.reports[n-1].sent?kdate(S.reports[n-1].sent)+'에 ':'')+'소식을 보내셨어요.<br>그 뒤에 또 연락하셨으면 아래에 새로 적어 주세요.</p>':'')
  +'<section class="q" id="q-contact"><h2>어떻게 연락하셨어요?</h2>'+need('contact')+'<div class="two">'+pick('만났어요',d.contact==='meet','contact','meet')+pick('전화했어요',d.contact==='call','contact','call')+'</div>'
  +'<div class="when"><p>날짜: <span id="dateText" data-testid="date-text">'+dateText()+'</span></p>'+(showDate?'':btn('다른 날이에요','data-act="otherday" data-testid="other-day"','txt'))+'</div>'
  +(showDate?'<label for="dateIn">만나거나 전화하신 날을 골라 주세요</label><input type="date" id="dateIn" data-testid="date-input" value="'+(d.date||today())+'" max="'+today()+'">':'')+'</section>'
@@ -218,7 +218,7 @@ app.addEventListener('click',function(ev){
   if(!d.contact||!d.how){
    ['contact','how'].forEach(function(x){var q=document.getElementById('need-'+x);q.hidden=!!d[x];q.className='need'});
    document.getElementById(d.contact?'q-how':'q-contact').scrollIntoView();break}
-  var r={date:d.date||today(),contact:d.contact,how:d.how,words:d.words.trim(),call:d.call};
+  var r={date:d.date||today(),contact:d.contact,how:d.how,words:d.words.trim(),call:d.call,sent:S.edit?S.reports[S.reports.length-1].sent:today()};
   if(S.edit){r.fixed=true;S.reports[S.reports.length-1]=r;S.edit=null}else{S.reports.push(r);S.draft=null}
   save();clean();show('done');break;
  case 'edit':
