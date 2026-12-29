@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ko" class="rp">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>어르신 섬김 보고 (시험판)</title>
+<style>
+:root{--bg:#f6f4ee;--card:#ffffff;--tx:#1b1b1b;--sub:#3f3f3f;--bd:#5f6672;--ac:#174a8b;--acbg:#dde9fb;--red:#9b1118;--redbg:#fdeaea;--okbg:#e4f3e4;--line:#c9c9c9;color-scheme:only light}
+html{font-size:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;font-size:max(18px,1.125rem);line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+.rp body{font-size:max(20px,1.25rem)}
+*{box-sizing:border-box}
+.band{background:#fff1b8;color:#2e2200;text-align:center;padding:.4em .6em;font-size:max(16px,1rem);border-bottom:2px solid #b89600}
+.rp .band{font-size:max(20px,1.25rem)}
+#app{max-width:40rem;margin:0 auto;padding:1rem 1rem 5rem}
+h1{font-size:min(max(28px,1.75rem),11vw);line-height:1.35;margin:.7em 0 .5em}
+h1,h2,.btn,label,.who,.hello{word-break:keep-all;overflow-wrap:break-word}
+h2{font-size:max(24px,1.5rem);line-height:1.35;margin:1.4em 0 .4em}
+p{margin:.5em 0}
+h1:focus{outline:none}
+.hello{font-weight:700;margin:.6em 0 0}
+.btn{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-height:max(60px,3.75rem);padding:.55em .8em;margin:.8rem 0;font:inherit;font-weight:700;line-height:1.35;color:var(--tx);background:var(--card);border:3px solid var(--bd);border-radius:14px;text-align:center;text-decoration:none;cursor:pointer;-webkit-appearance:none;appearance:none}
+.rp .btn{font-size:max(22px,1.375rem)}
+.btn.main{background:var(--acbg);border-color:var(--ac)}
+.btn.on{background:var(--acbg);border-color:var(--ac);border-width:6px}
+.btn .mark{display:block;font-weight:400}
+.rp .btn .mark{font-size:max(20px,1.25rem)}
+.btn.txt{border-color:transparent;background:transparent;font-weight:400;text-decoration:underline;color:var(--ac)}
+.rp .btn.txt{font-size:max(20px,1.25rem)}
+.btn:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:4px solid #e08a00;outline-offset:2px}
+.hint{color:var(--sub)}
+textarea,input[type=text],input[type=date],select{font:inherit;color:var(--tx);background:var(--card);border:3px solid var(--bd);border-radius:12px;padding:.5em .6em;width:100%;max-width:100%;min-height:max(48px,3rem)}
+.rp input[type=date]{min-height:max(60px,3.75rem)}
+textarea{display:block;min-height:7.6em;line-height:1.6;resize:vertical}
+.sep{border:0;border-top:2px solid var(--line);margin:1.6rem 0 .4rem}
+.tag{display:inline-block;font-weight:700;padding:.1em .6em;border-radius:8px;margin:0 .4em .3em 0;border:2px solid var(--line)}
+.tag.red{color:var(--red);background:var(--redbg);border-color:var(--red)}
+.tag.ok{background:var(--okbg)}
+.big{font-size:max(22px,1.375rem);font-weight:700}
+.msg{background:var(--okbg);border:2px solid var(--line);border-radius:12px;padding:.6em .9em;margin:.8rem 0;font-weight:700}
+.rp h1{margin:.45em 0 .4em}
+.rp .btn.main{background:#174a8b;border-color:#174a8b;color:#fff}
+.moves{border-top:2px solid var(--bd);margin-top:1.3rem;padding-top:.2rem}
+.rp .btn.back{display:flex;width:fit-content;align-items:flex-start;margin:.4rem 0;padding:.4em .8em .4em .1em;border:0;background:none;font-size:max(20px,1.25rem);font-weight:400;text-align:left}
+.already{background:var(--okbg);border:2px solid var(--line);border-radius:12px;padding:.5em .8em;margin:.6rem 0}
+.card{background:var(--card);border:3px solid var(--ac);border-radius:16px;padding:.7rem 1rem;margin:.5rem 0 1rem}
+.card h1{margin:0;font-size:min(max(28px,1.75rem),11vw)}
+.card p{margin:.2em 0}
+.card .btn{margin:.4rem 0;min-height:max(60px,3.5rem)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,6.6em),1fr));gap:.6rem;margin:.5rem 0}
+.two .btn,.card .two .btn{margin:0;padding:.4em .3em}
+.say{border-left:5px solid var(--ac);padding-left:.6em}
+.info{margin:.4rem 0;border-top:2px solid var(--line)}
+.info div{display:flex;flex-wrap:wrap;gap:0 .8em;padding:.35em 0;border-bottom:2px solid var(--line)}
+.info dt{color:var(--sub);flex:0 0 7em}
+.info dd{margin:0;font-weight:700;flex:1 1 7em}
+.rp h2{font-size:max(24px,1.4rem);margin:1.1em 0 .3em}
+.q .btn{margin:.5rem 0}
+.q .two .btn{margin:0}
+.btn.pick{position:relative;padding-left:1.35em;padding-right:1.35em}
+.btn.pick::before{content:"✓";position:absolute;left:.4em;top:50%;transform:translateY(-50%);visibility:hidden}
+.two.wide{grid-template-columns:repeat(auto-fit,minmax(min(100%,9.6em),1fr))}
+.when{display:flex;flex-wrap:wrap;align-items:center;gap:0 .8em}
+.when p{margin:0}
+.rp .when .btn{width:auto;margin:0;padding:.2em 0}
+.rp #words{min-height:4.6em}
+.trial{color:var(--ac);font-weight:700}
+.btn.pick[aria-pressed=true]{background:var(--acbg);border-color:var(--ac);box-shadow:inset 0 0 0 3px var(--ac)}
+.btn.pick[aria-pressed=true]::before{visibility:visible}
+.need{color:var(--red);font-weight:700;margin:.1em 0}
+.need.off{visibility:hidden}
+.dots{display:flex;justify-content:center;gap:.6rem;margin:.8rem 0}
+.dots span{width:2em;height:2.2em;border:3px solid var(--bd);border-radius:10px;background:var(--card);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:max(24px,1.4rem)}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;max-width:22rem;margin:0 auto}
+.pad .btn{margin:0;padding:.2em;font-size:max(28px,1.6rem)}
+.pad .btn.del{font-size:max(20px,1.1rem)}
+.news{list-style:none;padding:0;margin:.3em 0}
+.news li{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:.6em .9em;margin:.7rem 0}
+.news p{margin:.2em 0}
+.link{display:block;margin:1.4rem auto 0;min-height:max(60px,3rem);padding:.4em .6em;font:inherit;color:var(--ac);background:none;border:0;text-decoration:underline;cursor:pointer}
+.link:focus-visible{outline:4px solid #e08a00;outline-offset:2px}
+.who6 .btn{margin:.6rem 0}
+.tag{display:inline-block;font-weight:700;padding:.1em .6em;border-radius:8px;border:2px solid var(--line)}
+.tag.red{color:var(--red);background:var(--redbg);border-color:var(--red)}
+.tag.ok{background:var(--okbg)}
+.view{background:var(--card);border:3px solid var(--line);border-radius:16px;padding:.6rem 1rem;margin:.6rem 0 1.6rem}
+.rows{list-style:none;padding:0;margin:0}
+.rows li{padding:.6em 0;border-bottom:2px solid var(--line)}
+.rows li:last-child{border-bottom:0}
+.rows p{margin:.1em 0}
+</style>
+</head>
+<body>
+<div class="band" data-testid="demo-band">시험판입니다. 이름과 정보는 모두 가짜입니다</div>
+<main id="app"></main>
+<noscript><p style="padding:1em">이 화면을 열 수 없습니다. 다른 휴대폰이나 컴퓨터에서 열어 주세요.</p></noscript>
+<script>
+(function(){
+'use strict';
+/* 시험판: 어르신 한 분, 링크 하나. 자료는 모두 지어낸 것이고 이 화면 밖으로 나가지 않습니다. */
+var KEY='kwonsa-v3c';
+var KN=['김하나','이두리','박세나','최네리','정다섯','강여섯'];
+var E={"name":"가을순","cell":"1-1","duty":"은퇴권사","head":"가을순","rel":"본인","age":82,"sex":"여","home":"02-0000-0001","mob":"010-0000-0001","addr":"가나시 꽃길구 별빛로 101, 1동 201호","zip":"00001","faith":"세례","note":"전화는 저녁에 잘 받으세요"};
+var OTHERS=['나비순','다래순','매화순'];
+var FIELDS=[['cell','셀'],['duty','직책'],['name','이름'],['head','신앙세대주'],['rel','세대주와의 관계'],['age','나이'],['sex','성별'],['home','집 전화'],['mob','핸드폰'],['addr','주소'],['zip','우편번호'],['faith','신급']];
+var HOW={good:'잘 지내세요',some:'조금 불편하세요',bad:'많이 아프세요'},CON={meet:'만났어요',call:'전화했어요'};
+var app=document.getElementById('app'),S,screen='',pin='',first='',info=false,callMsg='',showDate=false,last=0;
+/* 카톡 안 화면에서 저장이 막혀 있어도 화면이 열려 있는 동안은 그대로 됩니다 */
+function fresh(){return {name:null,pin:null,reports:[],draft:null,edit:null}}
+function load(){S=null;try{S=JSON.parse(window.localStorage.getItem(KEY))}catch(e){}if(!S||!Array.isArray(S.reports))S=fresh()}
+function save(){try{window.localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+/* 이 휴대폰이 시험판 내용을 남겨 두는지: 써 보고 다시 읽어 확인합니다 */
+function keeps(){save();try{return window.localStorage.getItem(KEY)===JSON.stringify(S)}catch(e){return false}}
+function pad(n){return n<10?'0'+n:''+n}
+function ymd(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function today(){return ymd(new Date())}
+function kdate(s){var p=s.split('-');return (+p[0]!==new Date().getFullYear()?p[0]+'년 ':'')+(+p[1])+'월 '+(+p[2])+'일'}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function btn(label,attrs,cls){return '<button type="button" class="btn '+(cls||'')+'" '+attrs+'>'+label+'</button>'}
+function again(){return '<button type="button" class="link" data-act="reset" data-testid="reset">처음부터 다시 해 보기</button>'}
+function back(to,label){return btn('<span><span aria-hidden="true">← </span>'+(label||'뒤로')+'</span>','data-act="go" data-to="'+to+'" data-testid="back"','back')}
+function pick(label,on,f,v){return btn('<span>'+label+'</span>','data-act="set" data-f="'+f+'" data-v="'+v+'" data-testid="'+f+'-'+v+'" aria-pressed="'+(!!on)+'"','pick')}
+function D(){return S.edit||S.draft||(S.draft={contact:null,how:null,words:'',call:false,date:null})}
+
+function vWho(){
+ return '<h1 tabindex="-1">권사님 성함을 골라 주세요</h1><p>권사님이 카톡으로 받은 링크를 처음 누르면 나오는 화면입니다. 연습이니 아무 이름이나 눌러 보세요.</p><div class="who6">'
+ +KN.map(function(n,i){return btn(n+' 권사','data-act="who" data-v="'+i+'" data-testid="who-'+i+'"')}).join('')+'</div>';
+}
+function padHtml(msg){
+ var h='<div class="dots" id="dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div><p class="need'+(msg?'':' off')+'" id="pinMsg" role="status" data-testid="pin-msg">'+(msg||'번호가 달라요. 다시 눌러 주세요.')+'</p><div class="pad">';
+ [1,2,3,4,5,6,7,8,9].forEach(function(n){h+=btn(''+n,'data-act="dig" data-v="'+n+'" data-testid="dig-'+n+'"')});
+ return h+'<span></span>'+btn('0','data-act="dig" data-v="0" data-testid="dig-0"')+btn('지우기','data-act="undig" data-testid="undig"','del')+'</div>';
+}
+function vSet(msg){return '<p class="hello">'+esc(S.name)+' 권사님, 안녕하세요</p><h1 tabindex="-1">쓰실 번호 네 자리를 정해 주세요</h1><p>'+(keeps()?'다음에':'실제로 쓸 때는 다음에')+' 열 때 이 번호를 누릅니다. 연습이니 쉬운 번호로 하세요.</p>'+padHtml(msg)+back('who')}
+function vSet2(){return '<p class="hello">'+esc(S.name)+' 권사님</p><h1 tabindex="-1">같은 번호를 한 번 더 눌러 주세요</h1><p>잘못 누르지 않았는지 확인합니다.</p>'+padHtml('')+back('set')}
+function vLock(){return '<h1 tabindex="-1">정하신 번호 네 자리를 눌러 주세요</h1><p>실제로 쓸 때는 번호를 아는 권사님만 어르신 정보를 볼 수 있습니다.</p>'+padHtml('')+'<p>번호가 생각나지 않으면 아래를 눌러 주세요.</p>'+again()}
+function cardHtml(){
+ return '<section class="card" data-testid="card"><h1 tabindex="-1">'+esc(E.name)+' 어르신</h1><p class="big">'+E.age+'세 · '+E.cell+'셀</p><p class="say" data-testid="note"><b>알아 두실 것:</b> '+esc(E.note)+'</p>'
+ +'<div class="two">'+btn('전화 걸기','data-act="tel" data-testid="tel"')+btn('지도','data-act="map" data-testid="map"')+'</div>'
+ +'<p class="trial" role="status" id="callMsg" data-testid="call-msg"'+(callMsg?'':' hidden')+'>'+callMsg+'</p>'
+ +btn(info?'어르신 정보 접기':'어르신 정보 모두 보기','data-act="info" data-testid="info" aria-expanded="'+info+'"')
+ +(info?'<dl class="info" data-testid="info-list">'+FIELDS.filter(function(f){return E[f[0]]}).map(function(f){return '<div><dt>'+f[1]+'</dt><dd>'+esc(E[f[0]])+(f[0]==='age'?'세':'')+'</dd></div>'}).join('')+'</dl>':'')+'</section>';
+}
+function dateText(){var d=D().date;return d&&d!==today()?kdate(d):'오늘 ('+kdate(today())+')'}
+function need(id){return '<p class="need" id="need-'+id+'" data-testid="need-'+id+'" hidden>여기를 하나 눌러 주세요.</p>'}
+function rep(r){return '<p><b>'+kdate(r.date)+'</b> · '+CON[r.contact]+' · '+HOW[r.how]+'</p>'+(r.words?'<p>'+esc(r.words)+'</p>':'')}
+function vCard(){
+ var d=D(),n=S.reports.length;
+ var h='<p class="hello">'+esc(S.name)+' 권사님, 안녕하세요</p>'+cardHtml()
+ +(S.edit?'<p class="already" id="form" data-testid="editing">보내신 소식을 고치고 있어요.</p>'+btn('고치지 않을래요','data-act="noedit" data-testid="no-edit"','txt'):n?'<p class="already" id="form" data-testid="already-sent">소식을 보내셨어요. 아래에서 더 보내실 수 있어요.</p>':'')
+ +'<section class="q" id="q-contact"><h2>어떻게 연락하셨어요?</h2>'+need('contact')+'<div class="two">'+pick('만났어요',d.contact==='meet','contact','meet')+pick('전화했어요',d.contact==='call','contact','call')+'</div>'
+ +'<div class="when"><p>날짜: <span id="dateText" data-testid="date-text">'+dateText()+'</span></p>'+(showDate?'':btn('다른 날이에요','data-act="otherday" data-testid="other-day"','txt'))+'</div>'
+ +(showDate?'<label for="dateIn">만나거나 전화하신 날을 골라 주세요</label><input type="date" id="dateIn" data-testid="date-input" value="'+(d.date||today())+'" max="'+today()+'">':'')+'</section>'
+ +'<section class="q" id="q-how"><h2>어르신은 어떻게 지내세요?</h2>'+need('how')+pick('잘 지내세요',d.how==='good','how','good')+pick('조금 불편하세요',d.how==='some','how','some')+pick('많이 아프세요',d.how==='bad','how','bad')+'</section>'
+ +'<section class="q"><h2><label for="words">더 하고 싶은 말씀</label></h2><p class="hint">없으면 비워 두셔도 돼요. 연습이니 실제 어르신 이야기는 쓰지 마세요.</p><textarea id="words" rows="2" data-testid="words">'+esc(d.words)+'</textarea></section>'
+ +'<section class="q"><h2>목사님께 연락을 부탁드릴까요?</h2><div class="two wide">'+pick('아니요',!d.call,'call','no')+pick('네, 부탁드려요',d.call,'call','yes')+'</div></section>'
+ +'<div class="moves">'+btn('보내기','data-act="send" data-testid="send"','main')+'</div>';
+ if(n)h+='<h2>지난 소식</h2><ul class="news" data-testid="my-news">'+S.reports.slice().reverse().map(function(r,i){return '<li>'+rep(r)+(r.call?'<p>목사님께 연락을 부탁드렸어요.</p>':'')+(i===0&&!S.edit?btn('고치기','data-act="edit" data-testid="edit"'):'')+'</li>'}).join('')+'</ul>';
+ return h;
+}
+function vDone(){
+ return '<h1 tabindex="-1" data-testid="done-msg">잘 보냈습니다. 감사합니다.</h1><p class="trial" data-testid="not-sent">시험판이라 실제로 보내지지는 않습니다.</p><p>이제 이 소식이 목사님과 권사회장님께 어떻게 보이는지 눌러 보세요.</p>'
+ +btn('<span>보낸 뒤에는 이렇게 보입니다<span aria-hidden="true"> →</span></span>','data-act="go" data-to="after" data-testid="go-after"','main')
+ +'<hr class="sep"><p>잘못 쓰셨으면 고칠 수 있어요.</p>'+btn('고치기','data-act="edit" data-testid="redo"')+back('card','어르신 화면으로');
+}
+function vAfter(){
+ var ks=KN.filter(function(n){return n!==S.name});
+ function row(e,k,st){return '<li><p><b>'+e+' 어르신</b></p><p>'+(k?k+' 권사 ':'')+'<span class="tag'+(st==='보냈어요'?' ok':'')+'">'+st+'</span></p></li>'}
+ return '<h1 tabindex="-1">보낸 뒤에는 이렇게 보입니다</h1>'
+ +'<h2>목사님 화면</h2><p class="hint">담임목사님과 담당 목사님만 봅니다.</p><div class="view" data-testid="pastor">'+S.reports.slice().reverse().map(function(r){return '<div data-testid="pastor-item"><p class="big">'+esc(E.name)+' 어르신</p><p>보낸 분: '+esc(S.name)+' 권사</p>'+(r.call?'<p><span class="tag red">연락 부탁</span></p>':'')+rep(r)+(r.fixed?'<p class="hint">고친 소식</p>':'')+'</div>'}).join('<hr class="sep">')+'</div>'
+ +'<h2>권사회장님 화면</h2><p class="hint">누가 보냈는지만 봅니다. 전화번호, 주소, 소식 내용은 나오지 않습니다.</p><div class="view" data-testid="chair"><ul class="rows">'
+ +row(E.name,esc(S.name),'보냈어요')+row(OTHERS[0],ks[0],'보냈어요')+row(OTHERS[1],ks[1],'아직 안 보냈어요')+row(OTHERS[2],'','아직 안 열림')+'</ul></div>'
+ +(keeps()?'<p data-testid="reopen-text">링크를 닫았다가 다시 열면 정하신 번호를 묻습니다.</p>'+btn('다시 열어 보기','data-act="reopen" data-testid="reopen"')
+  :'<p data-testid="reopen-text">이 시험판은 닫았다가 다시 열면 처음부터 다시 시작합니다. 실제로 쓸 때는 정하신 번호를 묻습니다.</p>'+btn('번호 묻는 화면 미리 보기','data-act="reopen" data-testid="reopen"'))+back('card','어르신 화면으로')+again();
+}
+function show(to,msg,stay){
+ screen=to;pin='';
+ app.innerHTML=to==='who'?vWho():to==='set'?vSet(msg):to==='set2'?vSet2():to==='lock'?vLock():to==='done'?vDone():to==='after'?vAfter():vCard();
+ if(stay==null){last=Date.now();window.scrollTo(0,0);var h=app.querySelector('h1');if(h)try{h.focus({preventScroll:true})}catch(e){}}else window.scrollTo(0,stay);
+}
+function clean(){info=false;callMsg='';showDate=false}
+function dots(){var s=document.querySelectorAll('#dots span');for(var i=0;i<s.length;i++)s[i].textContent=pin.charAt(i)}
+function digit(v){
+ if(screen!=='set'&&screen!=='set2'&&screen!=='lock')return;
+ pin=v===null?pin.slice(0,-1):(pin+v).slice(0,4);dots();var m=document.getElementById('pinMsg');m.className='need off';
+ if(pin.length<4)return;
+ if(screen==='set'){first=pin;show('set2')}
+ else if(screen==='set2'){if(pin===first){S.pin=pin;first='';save();clean();show('card')}else show('set','두 번호가 서로 달라요. 다시 정해 주세요.')}
+ else if(pin===S.pin){clean();show('card')}
+ else{pin='';dots();m.className='need'}
+}
+app.addEventListener('click',function(ev){
+ var t=ev.target.closest('[data-act]');if(!t)return;
+ var a=t.getAttribute('data-act'),v=t.getAttribute('data-v'),d,y=window.pageYOffset,fast=Date.now()-last<(a==='dig'?400:600);
+ if(fast&&a!=='set'&&a!=='undig')return;
+ switch(a){
+ case 'who':S=fresh();S.name=KN[+v];show('set');break;
+ case 'dig':digit(v);break;
+ case 'undig':digit(null);break;
+ case 'go':var to=t.getAttribute('data-to');clean();show(to);break;
+ case 'reopen':load0();break;
+ case 'reset':S=fresh();save();clean();show('who');break;
+ case 'tel':case 'map':callMsg=a==='tel'?'시험판이라 실제로 걸리지 않습니다.':'시험판이라 지도가 열리지 않습니다.';var c=document.getElementById('callMsg');c.textContent=callMsg;c.hidden=false;break;
+ case 'info':info=!info;show('card','',y);var ib=app.querySelector('[data-act=info]');try{ib.focus({preventScroll:true})}catch(e){}break;
+ case 'otherday':showDate=true;show('card','',y);break;
+ case 'set':
+  d=D();var f=t.getAttribute('data-f');d[f]=f==='call'?v==='yes':v;save();
+  [].forEach.call(app.querySelectorAll('[data-f="'+f+'"]'),function(b){b.setAttribute('aria-pressed',String(b===t))});
+  var nd=document.getElementById('need-'+f);if(nd)nd.className='need off';break;
+ case 'send':
+  d=D();
+  if(!d.contact||!d.how){
+   ['contact','how'].forEach(function(x){var q=document.getElementById('need-'+x);q.hidden=!!d[x];q.className='need'});
+   document.getElementById(d.contact?'q-how':'q-contact').scrollIntoView();break}
+  var r={date:d.date||today(),contact:d.contact,how:d.how,words:d.words.trim(),call:d.call};
+  if(S.edit){r.fixed=true;S.reports[S.reports.length-1]=r;S.edit=null}else{S.reports.push(r);S.draft=null}
+  save();clean();show('done');break;
+ case 'edit':
+  r=S.reports[S.reports.length-1];S.edit={contact:r.contact,how:r.how,words:r.words,call:r.call,date:r.date};save();clean();show('card');document.getElementById('form').scrollIntoView();break;
+ case 'noedit':S.edit=null;save();clean();show('card');break;
+ }
+});
+app.addEventListener('input',function(ev){if(ev.target.id==='words'){D().words=ev.target.value;save()}});
+app.addEventListener('change',function(ev){var t=ev.target;if(t.id!=='dateIn')return;if(/^\d{4}-\d{2}-\d{2}$/.test(t.value)&&t.value<=today()){D().date=t.value===today()?null:t.value;save()}else t.value=D().date||today();document.getElementById('dateText').textContent=dateText()});
+document.addEventListener('keydown',function(ev){if(ev.ctrlKey||ev.metaKey||ev.altKey)return;if(/^\d$/.test(ev.key))digit(ev.key);else if(ev.key==='Backspace')digit(null)});
+/* 새로 열 때: 번호를 정한 뒤라면 번호부터 묻습니다 */
+function load0(){clean();show(S.name&&S.pin?'lock':'who')}
+load();load0();
+})();
+/* 자료가 든 글을 화면 문서에서 지웁니다 */
+document.currentScript.remove();
+</script>
+</body>
+</html>
