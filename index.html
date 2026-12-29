@@ -102,10 +102,18 @@ var KEY='kwonsa-v3d';
 /* 이 링크를 받은 권사님(지어낸 이름)과, 권사회장님 화면에만 나오는 다른 두 분 */
 var ME='홍길순',KN=['이두리','박세나'];
 var E={"name":"가을순","cell":"1-1","duty":"은퇴권사","head":"가을순","rel":"본인","age":82,"sex":"여","home":"02-0000-0001","mob":"010-0000-0001","addr":"가나시 꽃길구 별빛로 101, 1동 201호","zip":"00001","faith":"세례","note":"전화는 저녁에 잘 받으세요"};
+/* 지난 심방 내용(지어낸 것), 새것부터. 어르신 화면에서만 씁니다 */
+var PAST=[
+ ['2026-11-12','귀가 어두우세요. 전화하실 때 크고 천천히 말씀해 주세요.'],
+ ['2026-07-09','무릎이 불편해 오래 걷기 힘들어하세요. 댁으로 찾아뵈면 반가워하세요.'],
+ ['2026-03-19','밤에 푹 주무시도록 기도를 부탁하셨어요.'],
+ ['2025-11-06','손주가 큰 시험을 앞두고 있어 함께 기도했어요.'],
+ ['2025-06-12','찬송을 좋아하세요. 같이 부르니 기뻐하셨어요.']
+];
 var OTHERS=['나비순','다래순','매화순'];
 var FIELDS=[['cell','셀'],['duty','직책'],['name','이름'],['head','신앙세대주'],['rel','세대주와의 관계'],['age','나이'],['sex','성별'],['home','집 전화'],['mob','핸드폰'],['addr','주소'],['zip','우편번호'],['faith','신급']];
 var HOW={good:'잘 지내세요',some:'조금 불편하세요',bad:'많이 아프세요'},CON={meet:'만났어요',call:'전화했어요'};
-var app=document.getElementById('app'),S,screen='',pin='',first='',info=false,callMsg='',showDate=false,last=0;
+var app=document.getElementById('app'),S,screen='',pin='',first='',info=false,past=false,callMsg='',showDate=false,last=0;
 /* 카톡 안 화면에서 저장이 막혀 있어도 화면이 열려 있는 동안은 그대로 됩니다 */
 function fresh(){return {pin:null,reports:[],draft:null,edit:null}}
 function load(){S=null;try{S=JSON.parse(window.localStorage.getItem(KEY))}catch(e){}if(!S||!Array.isArray(S.reports))S=fresh()}
@@ -133,6 +141,8 @@ function vSet2(){return '<p class="hello">'+ME+' 권사님</p><h1 tabindex="-1">
 function vLock(){return '<h1 tabindex="-1">정하신 번호 네 자리를 눌러 주세요</h1><p>실제로 쓸 때는 번호를 아는 권사님만 어르신 정보를 볼 수 있습니다.</p>'+padHtml('')+'<p>번호가 생각나지 않으면 아래를 눌러 주세요.</p>'+again()}
 function cardHtml(){
  return '<section class="card" data-testid="card"><h1 tabindex="-1">'+esc(E.name)+' 어르신</h1><p class="big">'+E.age+'세 · '+E.cell+'셀</p><p class="say" data-testid="note"><b>알아 두실 것:</b> '+esc(E.note)+'</p>'
+ +btn(past?'지난 심방 내용 접기':'지난 심방 내용 보기 ('+PAST.length+')','data-act="past" data-testid="past" aria-expanded="'+past+'"')
+ +(past?'<ul class="rows" data-testid="past-list">'+PAST.map(function(v){return '<li><p><b>'+kdate(v[0])+'</b></p><p>'+esc(v[1])+'</p></li>'}).join('')+'</ul>':'')
  +'<div class="two">'+btn('전화 걸기','data-act="tel" data-testid="tel"')+btn('지도','data-act="map" data-testid="map"')+'</div>'
  +'<p class="trial" role="status" id="callMsg" data-testid="call-msg"'+(callMsg?'':' hidden')+'>'+callMsg+'</p>'
  +btn(info?'어르신 정보 접기':'어르신 정보 모두 보기','data-act="info" data-testid="info" aria-expanded="'+info+'"')
@@ -174,7 +184,7 @@ function show(to,msg,stay){
  app.innerHTML=to==='set'?vSet(msg):to==='set2'?vSet2():to==='lock'?vLock():to==='done'?vDone():to==='after'?vAfter():vCard();
  if(stay==null){last=Date.now();window.scrollTo(0,0);var h=app.querySelector('h1');if(h)try{h.focus({preventScroll:true})}catch(e){}}else window.scrollTo(0,stay);
 }
-function clean(){info=false;callMsg='';showDate=false}
+function clean(){info=false;past=false;callMsg='';showDate=false}
 function dots(){var s=document.querySelectorAll('#dots span');for(var i=0;i<s.length;i++)s[i].textContent=pin.charAt(i)}
 function digit(v){
  if(screen!=='set'&&screen!=='set2'&&screen!=='lock')return;
@@ -197,6 +207,7 @@ app.addEventListener('click',function(ev){
  case 'reset':S=fresh();save();clean();show('set');break;
  case 'tel':case 'map':callMsg=a==='tel'?'시험판이라 실제로 걸리지 않습니다.':'시험판이라 지도가 열리지 않습니다.';var c=document.getElementById('callMsg');c.textContent=callMsg;c.hidden=false;break;
  case 'info':info=!info;show('card','',y);var ib=app.querySelector('[data-act=info]');try{ib.focus({preventScroll:true})}catch(e){}break;
+ case 'past':past=!past;show('card','',y);var pb=app.querySelector('[data-act=past]');try{pb.focus({preventScroll:true})}catch(e){}break;
  case 'otherday':showDate=true;show('card','',y);break;
  case 'set':
   d=D();var f=t.getAttribute('data-f');d[f]=f==='call'?v==='yes':v;save();
