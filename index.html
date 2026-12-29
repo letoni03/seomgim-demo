@@ -80,7 +80,6 @@ textarea{display:block;min-height:7.6em;line-height:1.6;resize:vertical}
 .news p{margin:.2em 0}
 .link{display:block;margin:1.4rem auto 0;min-height:max(60px,3rem);padding:.4em .6em;font:inherit;color:var(--ac);background:none;border:0;text-decoration:underline;cursor:pointer}
 .link:focus-visible{outline:4px solid #e08a00;outline-offset:2px}
-.who6 .btn{margin:.6rem 0}
 .tag{display:inline-block;font-weight:700;padding:.1em .6em;border-radius:8px;border:2px solid var(--line)}
 .tag.red{color:var(--red);background:var(--redbg);border-color:var(--red)}
 .tag.ok{background:var(--okbg)}
@@ -99,19 +98,20 @@ textarea{display:block;min-height:7.6em;line-height:1.6;resize:vertical}
 (function(){
 'use strict';
 /* 시험판: 어르신 한 분, 링크 하나. 자료는 모두 지어낸 것이고 이 화면 밖으로 나가지 않습니다. */
-var KEY='kwonsa-v3c';
-var KN=['김하나','이두리','박세나','최네리','정다섯','강여섯'];
+var KEY='kwonsa-v3d';
+/* 이 링크를 받은 권사님(지어낸 이름)과, 권사회장님 화면에만 나오는 다른 두 분 */
+var ME='홍길순',KN=['이두리','박세나'];
 var E={"name":"가을순","cell":"1-1","duty":"은퇴권사","head":"가을순","rel":"본인","age":82,"sex":"여","home":"02-0000-0001","mob":"010-0000-0001","addr":"가나시 꽃길구 별빛로 101, 1동 201호","zip":"00001","faith":"세례","note":"전화는 저녁에 잘 받으세요"};
 var OTHERS=['나비순','다래순','매화순'];
 var FIELDS=[['cell','셀'],['duty','직책'],['name','이름'],['head','신앙세대주'],['rel','세대주와의 관계'],['age','나이'],['sex','성별'],['home','집 전화'],['mob','핸드폰'],['addr','주소'],['zip','우편번호'],['faith','신급']];
 var HOW={good:'잘 지내세요',some:'조금 불편하세요',bad:'많이 아프세요'},CON={meet:'만났어요',call:'전화했어요'};
 var app=document.getElementById('app'),S,screen='',pin='',first='',info=false,callMsg='',showDate=false,last=0;
 /* 카톡 안 화면에서 저장이 막혀 있어도 화면이 열려 있는 동안은 그대로 됩니다 */
-function fresh(){return {name:null,pin:null,reports:[],draft:null,edit:null}}
+function fresh(){return {pin:null,reports:[],draft:null,edit:null}}
 function load(){S=null;try{S=JSON.parse(window.localStorage.getItem(KEY))}catch(e){}if(!S||!Array.isArray(S.reports))S=fresh()}
 function save(){try{window.localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 /* 이 휴대폰이 시험판 내용을 남겨 두는지: 써 보고 다시 읽어 확인합니다 */
-function keeps(){save();try{return window.localStorage.getItem(KEY)===JSON.stringify(S)}catch(e){return false}}
+function keeps(){try{var t=KEY+'-t',w=window.localStorage;w.setItem(t,'1');var r=w.getItem(t)==='1';w.removeItem(t);return r}catch(e){return false}}
 function pad(n){return n<10?'0'+n:''+n}
 function ymd(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
 function today(){return ymd(new Date())}
@@ -123,17 +123,13 @@ function back(to,label){return btn('<span><span aria-hidden="true">← </span>'+
 function pick(label,on,f,v){return btn('<span>'+label+'</span>','data-act="set" data-f="'+f+'" data-v="'+v+'" data-testid="'+f+'-'+v+'" aria-pressed="'+(!!on)+'"','pick')}
 function D(){return S.edit||S.draft||(S.draft={contact:null,how:null,words:'',call:false,date:null})}
 
-function vWho(){
- return '<h1 tabindex="-1">권사님 성함을 골라 주세요</h1><p>권사님이 카톡으로 받은 링크를 처음 누르면 나오는 화면입니다. 연습이니 아무 이름이나 눌러 보세요.</p><div class="who6">'
- +KN.map(function(n,i){return btn(n+' 권사','data-act="who" data-v="'+i+'" data-testid="who-'+i+'"')}).join('')+'</div>';
-}
 function padHtml(msg){
  var h='<div class="dots" id="dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div><p class="need'+(msg?'':' off')+'" id="pinMsg" role="status" data-testid="pin-msg">'+(msg||'번호가 달라요. 다시 눌러 주세요.')+'</p><div class="pad">';
  [1,2,3,4,5,6,7,8,9].forEach(function(n){h+=btn(''+n,'data-act="dig" data-v="'+n+'" data-testid="dig-'+n+'"')});
  return h+'<span></span>'+btn('0','data-act="dig" data-v="0" data-testid="dig-0"')+btn('지우기','data-act="undig" data-testid="undig"','del')+'</div>';
 }
-function vSet(msg){return '<p class="hello">'+esc(S.name)+' 권사님, 안녕하세요</p><h1 tabindex="-1">쓰실 번호 네 자리를 정해 주세요</h1><p>'+(keeps()?'다음에':'실제로 쓸 때는 다음에')+' 열 때 이 번호를 누릅니다. 연습이니 쉬운 번호로 하세요.</p>'+padHtml(msg)+back('who')}
-function vSet2(){return '<p class="hello">'+esc(S.name)+' 권사님</p><h1 tabindex="-1">같은 번호를 한 번 더 눌러 주세요</h1><p>잘못 누르지 않았는지 확인합니다.</p>'+padHtml('')+back('set')}
+function vSet(msg){return '<p class="hello">'+ME+' 권사님, 안녕하세요</p><h1 tabindex="-1">쓰실 번호 네 자리를 정해 주세요</h1><p>'+(keeps()?'다음에':'실제로 쓸 때는 다음에')+' 열 때 이 번호를 누릅니다. 연습이니 쉬운 번호로 하세요.</p>'+padHtml(msg)}
+function vSet2(){return '<p class="hello">'+ME+' 권사님</p><h1 tabindex="-1">같은 번호를 한 번 더 눌러 주세요</h1><p>잘못 누르지 않았는지 확인합니다.</p>'+padHtml('')+back('set')}
 function vLock(){return '<h1 tabindex="-1">정하신 번호 네 자리를 눌러 주세요</h1><p>실제로 쓸 때는 번호를 아는 권사님만 어르신 정보를 볼 수 있습니다.</p>'+padHtml('')+'<p>번호가 생각나지 않으면 아래를 눌러 주세요.</p>'+again()}
 function cardHtml(){
  return '<section class="card" data-testid="card"><h1 tabindex="-1">'+esc(E.name)+' 어르신</h1><p class="big">'+E.age+'세 · '+E.cell+'셀</p><p class="say" data-testid="note"><b>알아 두실 것:</b> '+esc(E.note)+'</p>'
@@ -147,7 +143,7 @@ function need(id){return '<p class="need" id="need-'+id+'" data-testid="need-'+i
 function rep(r){return '<p><b>'+kdate(r.date)+'</b> · '+CON[r.contact]+' · '+HOW[r.how]+'</p>'+(r.words?'<p>'+esc(r.words)+'</p>':'')}
 function vCard(){
  var d=D(),n=S.reports.length;
- var h='<p class="hello">'+esc(S.name)+' 권사님, 안녕하세요</p>'+cardHtml()
+ var h='<p class="hello">'+ME+' 권사님, 안녕하세요</p>'+cardHtml()
  +(S.edit?'<p class="already" id="form" data-testid="editing">보내신 소식을 고치고 있어요.</p>'+btn('고치지 않을래요','data-act="noedit" data-testid="no-edit"','txt'):n?'<p class="already" id="form" data-testid="already-sent">소식을 보내셨어요. 아래에서 더 보내실 수 있어요.</p>':'')
  +'<section class="q" id="q-contact"><h2>어떻게 연락하셨어요?</h2>'+need('contact')+'<div class="two">'+pick('만났어요',d.contact==='meet','contact','meet')+pick('전화했어요',d.contact==='call','contact','call')+'</div>'
  +'<div class="when"><p>날짜: <span id="dateText" data-testid="date-text">'+dateText()+'</span></p>'+(showDate?'':btn('다른 날이에요','data-act="otherday" data-testid="other-day"','txt'))+'</div>'
@@ -157,7 +153,7 @@ function vCard(){
  +'<section class="q"><h2>목사님께 연락을 부탁드릴까요?</h2><div class="two wide">'+pick('아니요',!d.call,'call','no')+pick('네, 부탁드려요',d.call,'call','yes')+'</div></section>'
  +'<div class="moves">'+btn('보내기','data-act="send" data-testid="send"','main')+'</div>';
  if(n)h+='<h2>지난 소식</h2><ul class="news" data-testid="my-news">'+S.reports.slice().reverse().map(function(r,i){return '<li>'+rep(r)+(r.call?'<p>목사님께 연락을 부탁드렸어요.</p>':'')+(i===0&&!S.edit?btn('고치기','data-act="edit" data-testid="edit"'):'')+'</li>'}).join('')+'</ul>';
- return h;
+ return h+again();
 }
 function vDone(){
  return '<h1 tabindex="-1" data-testid="done-msg">잘 보냈습니다. 감사합니다.</h1><p class="trial" data-testid="not-sent">시험판이라 실제로 보내지지는 않습니다.</p><p>이제 이 소식이 목사님과 권사회장님께 어떻게 보이는지 눌러 보세요.</p>'
@@ -165,18 +161,17 @@ function vDone(){
  +'<hr class="sep"><p>잘못 쓰셨으면 고칠 수 있어요.</p>'+btn('고치기','data-act="edit" data-testid="redo"')+back('card','어르신 화면으로');
 }
 function vAfter(){
- var ks=KN.filter(function(n){return n!==S.name});
  function row(e,k,st){return '<li><p><b>'+e+' 어르신</b></p><p>'+(k?k+' 권사 ':'')+'<span class="tag'+(st==='보냈어요'?' ok':'')+'">'+st+'</span></p></li>'}
  return '<h1 tabindex="-1">보낸 뒤에는 이렇게 보입니다</h1>'
- +'<h2>목사님 화면</h2><p class="hint">담임목사님과 담당 목사님만 봅니다.</p><div class="view" data-testid="pastor">'+S.reports.slice().reverse().map(function(r){return '<div data-testid="pastor-item"><p class="big">'+esc(E.name)+' 어르신</p><p>보낸 분: '+esc(S.name)+' 권사</p>'+(r.call?'<p><span class="tag red">연락 부탁</span></p>':'')+rep(r)+(r.fixed?'<p class="hint">고친 소식</p>':'')+'</div>'}).join('<hr class="sep">')+'</div>'
+ +'<h2>목사님 화면</h2><p class="hint">담임목사님과 담당 목사님만 봅니다.</p><div class="view" data-testid="pastor">'+S.reports.slice().reverse().map(function(r){return '<div data-testid="pastor-item"><p class="big">'+esc(E.name)+' 어르신</p><p>보낸 분: '+ME+' 권사</p>'+(r.call?'<p><span class="tag red">연락 부탁</span></p>':'')+rep(r)+(r.fixed?'<p class="hint">고친 소식</p>':'')+'</div>'}).join('<hr class="sep">')+'</div>'
  +'<h2>권사회장님 화면</h2><p class="hint">누가 보냈는지만 봅니다. 전화번호, 주소, 소식 내용은 나오지 않습니다.</p><div class="view" data-testid="chair"><ul class="rows">'
- +row(E.name,esc(S.name),'보냈어요')+row(OTHERS[0],ks[0],'보냈어요')+row(OTHERS[1],ks[1],'아직 안 보냈어요')+row(OTHERS[2],'','아직 안 열림')+'</ul></div>'
+ +row(E.name,ME,'보냈어요')+row(OTHERS[0],KN[0],'보냈어요')+row(OTHERS[1],KN[1],'아직 안 보냈어요')+row(OTHERS[2],'','아직 안 열림')+'</ul></div>'
  +(keeps()?'<p data-testid="reopen-text">링크를 닫았다가 다시 열면 정하신 번호를 묻습니다.</p>'+btn('다시 열어 보기','data-act="reopen" data-testid="reopen"')
   :'<p data-testid="reopen-text">이 시험판은 닫았다가 다시 열면 처음부터 다시 시작합니다. 실제로 쓸 때는 정하신 번호를 묻습니다.</p>'+btn('번호 묻는 화면 미리 보기','data-act="reopen" data-testid="reopen"'))+back('card','어르신 화면으로')+again();
 }
 function show(to,msg,stay){
  screen=to;pin='';
- app.innerHTML=to==='who'?vWho():to==='set'?vSet(msg):to==='set2'?vSet2():to==='lock'?vLock():to==='done'?vDone():to==='after'?vAfter():vCard();
+ app.innerHTML=to==='set'?vSet(msg):to==='set2'?vSet2():to==='lock'?vLock():to==='done'?vDone():to==='after'?vAfter():vCard();
  if(stay==null){last=Date.now();window.scrollTo(0,0);var h=app.querySelector('h1');if(h)try{h.focus({preventScroll:true})}catch(e){}}else window.scrollTo(0,stay);
 }
 function clean(){info=false;callMsg='';showDate=false}
@@ -195,12 +190,11 @@ app.addEventListener('click',function(ev){
  var a=t.getAttribute('data-act'),v=t.getAttribute('data-v'),d,y=window.pageYOffset,fast=Date.now()-last<(a==='dig'?400:600);
  if(fast&&a!=='set'&&a!=='undig')return;
  switch(a){
- case 'who':S=fresh();S.name=KN[+v];show('set');break;
  case 'dig':digit(v);break;
  case 'undig':digit(null);break;
  case 'go':var to=t.getAttribute('data-to');clean();show(to);break;
  case 'reopen':load0();break;
- case 'reset':S=fresh();save();clean();show('who');break;
+ case 'reset':S=fresh();save();clean();show('set');break;
  case 'tel':case 'map':callMsg=a==='tel'?'시험판이라 실제로 걸리지 않습니다.':'시험판이라 지도가 열리지 않습니다.';var c=document.getElementById('callMsg');c.textContent=callMsg;c.hidden=false;break;
  case 'info':info=!info;show('card','',y);var ib=app.querySelector('[data-act=info]');try{ib.focus({preventScroll:true})}catch(e){}break;
  case 'otherday':showDate=true;show('card','',y);break;
@@ -225,7 +219,9 @@ app.addEventListener('input',function(ev){if(ev.target.id==='words'){D().words=e
 app.addEventListener('change',function(ev){var t=ev.target;if(t.id!=='dateIn')return;if(/^\d{4}-\d{2}-\d{2}$/.test(t.value)&&t.value<=today()){D().date=t.value===today()?null:t.value;save()}else t.value=D().date||today();document.getElementById('dateText').textContent=dateText()});
 document.addEventListener('keydown',function(ev){if(ev.ctrlKey||ev.metaKey||ev.altKey)return;if(/^\d$/.test(ev.key))digit(ev.key);else if(ev.key==='Backspace')digit(null)});
 /* 새로 열 때: 번호를 정한 뒤라면 번호부터 묻습니다 */
-function load0(){clean();show(S.name&&S.pin?'lock':'who')}
+function load0(){clean();show(S.pin?'lock':'set')}
+/* 이름을 고르던 지난 시험판이 이 휴대폰에 남긴 내용은 지웁니다 */
+try{window.localStorage.removeItem('kwonsa-v3c')}catch(e){}
 load();load0();
 })();
 /* 자료가 든 글을 화면 문서에서 지웁니다 */
